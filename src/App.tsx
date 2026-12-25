@@ -1,6 +1,10 @@
-import { useEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useState } from 'react';
+import gsap from 'gsap';
+import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SceneShell } from './components/SceneShell';
 import { sceneCopy } from './data/scenes';
+
+gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
@@ -13,8 +17,50 @@ export default function App() {
     return () => query.removeEventListener('change', update);
   }, []);
 
+  useLayoutEffect(() => {
+    if (reducedMotion) return undefined;
+
+    const context = gsap.context(() => {
+      gsap.fromTo('.intro .eyebrow', { y: 18, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.9, ease: 'power3.out', delay: 0.15,
+      });
+      gsap.fromTo('.intro h1', { y: 55, scale: 0.96, autoAlpha: 0 }, {
+        y: 0, scale: 1, autoAlpha: 1, duration: 1.25, ease: 'power4.out', delay: 0.25,
+      });
+      gsap.fromTo('.intro-copy, .scroll-cue', { y: 14, autoAlpha: 0 }, {
+        y: 0, autoAlpha: 1, duration: 0.8, stagger: 0.15, delay: 0.7,
+      });
+
+      gsap.utils.toArray<HTMLElement>('.scene').forEach((scene) => {
+        const copy = scene.querySelector('.scene-content');
+        const visual = scene.querySelector('.scene-visual');
+        gsap.fromTo(copy, { y: 48, autoAlpha: 0 }, {
+          y: 0, autoAlpha: 1, duration: 0.95, ease: 'power3.out',
+          scrollTrigger: { trigger: scene, start: 'top 72%', toggleActions: 'play none none reverse' },
+        });
+        gsap.fromTo(visual, { y: 35, scale: 0.88, rotate: -5, autoAlpha: 0 }, {
+          y: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 1.15, ease: 'power3.out',
+          scrollTrigger: { trigger: scene, start: 'top 68%', toggleActions: 'play none none reverse' },
+        });
+      });
+
+      const progress = document.querySelector<HTMLElement>('.reading-progress');
+      if (progress) {
+        ScrollTrigger.create({
+          trigger: document.documentElement,
+          start: 'top top',
+          end: 'bottom bottom',
+          onUpdate: (self) => gsap.set(progress, { scaleX: self.progress }),
+        });
+      }
+    });
+
+    return () => context.revert();
+  }, [reducedMotion]);
+
   return (
     <main>
+      <div className="reading-progress" aria-hidden="true" />
       <header className="topbar">
         <a className="wordmark" href="#intro" aria-label="PANIPURI home">PANI<span>PURI.</span></a>
         <div className="topbar-meta">AN IMMERSIVE FOOD STORY <span>© 2026</span></div>

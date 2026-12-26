@@ -1,32 +1,44 @@
 import type { SceneDefinition } from '../types/scene';
 
+const pexels = (id: string) =>
+  `https://images.pexels.com/photos/${id}/pexels-photo-${id}.jpeg?auto=compress&cs=tinysrgb&w=1400`;
+
 export const sceneCopy: SceneDefinition[] = [
   {
     id: 'origin',
     kicker: '01 — THE ORIGIN',
     title: 'It starts',
     emphasis: 'with dough.',
-    description: 'A little flour. A little water. And the beginning of something unforgettable.',
-    visualDescription: 'Abstract placeholder for hands stretching panipuri dough.',
+    description: 'A little flour. A little water. Hands shape the beginning of something unforgettable.',
+    visualDescription: 'Close-up of hands stretching dough over a wooden rolling pin.',
     visualMark: '01',
+    visualImage: pexels('6287312'),
+    imageCredit: 'Klaus Nielsen / Pexels',
+    imageSource: 'https://www.pexels.com/photo/chef-pulling-sheet-of-dough-on-rolling-pin-6287312/',
   },
   {
     id: 'transformation',
     kicker: '02 — THE TRANSFORMATION',
     title: 'Heat. Air.',
     emphasis: 'Magic.',
-    description: 'A moment in the oil. A shell rises, expands and turns beautifully golden.',
-    visualDescription: 'Abstract placeholder for a puri frying in hot oil.',
+    description: 'The oil begins to sing. Small rounds rise, blister and turn beautifully golden.',
+    visualDescription: 'Small golden Indian snacks bubbling as they fry in hot oil.',
     visualMark: '02',
+    visualImage: pexels('36535279'),
+    imageCredit: 'Nanmua Dadi / Pexels',
+    imageSource: 'https://www.pexels.com/photo/crispy-indian-snack-frying-in-hot-oil-36535279/',
   },
   {
     id: 'golden',
     kicker: '03 — THE GOLDEN MOMENT',
     title: 'Puffed',
     emphasis: 'till golden.',
-    description: 'Crisp little worlds, ready to land on the plate.',
-    visualDescription: 'Abstract placeholder for golden puris arriving on a plate.',
+    description: 'A plate of crisp, hollow puris. Each one a tiny promise of the perfect bite.',
+    visualDescription: 'Golden pani puri shells served on a plate with spiced water.',
     visualMark: '03',
+    visualImage: pexels('13063312'),
+    imageCredit: 'Shahbaz Ansari / Pexels',
+    imageSource: 'https://www.pexels.com/photo/a-close-up-shot-of-panipuri-on-a-plate-13063312/',
   },
   {
     id: 'builder',
@@ -34,8 +46,11 @@ export const sceneCopy: SceneDefinition[] = [
     title: 'Your puri.',
     emphasis: 'Your rules.',
     description: 'Choose the filling, add the pani and make this bite your own.',
-    visualDescription: 'Abstract placeholder for the interactive panipuri builder.',
+    visualDescription: 'Pani puri being filled with spiced potato, chickpeas, herbs and chutney.',
     visualMark: '04',
+    visualImage: pexels('40000335'),
+    imageCredit: 'Jahra Tasfia Reza / Pexels',
+    imageSource: 'https://www.pexels.com/photo/close-up-of-delicious-indian-pani-puri-preparation-40000335/',
   },
   {
     id: 'finale',
@@ -43,7 +58,10 @@ export const sceneCopy: SceneDefinition[] = [
     title: 'One bite.',
     emphasis: 'No sharing.',
     description: 'The crunch says everything. Some moments are better experienced than explained.',
-    visualDescription: 'Abstract placeholder for the final human food footage.',
+    visualDescription: 'A close-up of freshly prepared pani puri ready to enjoy.',
     visualMark: '05',
+    visualImage: pexels('13041629'),
+    imageCredit: 'Shahbaz Ansari / Pexels',
+    imageSource: 'https://www.pexels.com/photo/panipuri-snack-on-ceramic-plate-close-up-photo-13041629/',
   },
 ];

@@ -17,7 +17,7 @@ concurrency:
 jobs:
   build-and-test:
     name: Build, functional, responsive and browser QA
-    runs-on: ubuntu-latest
+    runs-on: ubuntu-24.04
     timeout-minutes: 25
     steps:
       - name: Checkout reviewed source

@@ -10,28 +10,6 @@ export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
 
-  function playChime() {
-    if (!soundEnabled) return;
-    const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-    if (!AudioContextClass) return;
-    const audio = new AudioContextClass();
-    const now = audio.currentTime;
-    [523.25, 659.25].forEach((frequency, index) => {
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.setValueAtTime(frequency, now + index * 0.12);
-      gain.gain.setValueAtTime(0.0001, now + index * 0.12);
-      gain.gain.exponentialRampToValueAtTime(0.035, now + index * 0.12 + 0.025);
-      gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.12 + 0.42);
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.start(now + index * 0.12);
-      oscillator.stop(now + index * 0.12 + 0.45);
-    });
-    window.setTimeout(() => { void audio.close(); }, 900);
-  }
-
   function toggleSound() {
     setSoundEnabled((enabled) => !enabled);
     if (!soundEnabled) {
@@ -126,7 +104,7 @@ export default function App() {
 
       <section id="story" className="story" aria-label="The panipuri story">
         {sceneCopy.map((scene, index) => (
-          <SceneShell key={scene.id} scene={scene} index={index} reducedMotion={reducedMotion} onSceneEnter={playChime} />
+          <SceneShell key={scene.id} scene={scene} index={index} reducedMotion={reducedMotion} />
         ))}
       </section>
 

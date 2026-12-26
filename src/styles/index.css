@@ -118,19 +118,3 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
-
-
-/* Photographic story scenes */
-.scene-visual { width: 100%; max-width: 660px; min-height: 0; aspect-ratio: 1.42 / 1; border-radius: 18px; overflow: hidden; background: #24180f; box-shadow: 0 28px 70px #0009, 0 0 0 1px #d9a24f30; isolation: isolate; }
-.scene-photo { position: absolute; inset: 0; width: 100%; height: 100%; object-fit: cover; object-position: center; display: block; transform: scale(1.015); transition: transform 1.1s cubic-bezier(.2,.7,.2,1), filter 1.1s; }
-.scene:hover .scene-photo { transform: scale(1.055); }
-.scene-photo-shade { position: absolute; inset: 0; z-index: 1; background: linear-gradient(90deg, #140d08a8 0%, transparent 42%, #140d0833 100%), linear-gradient(0deg, #140d0870, transparent 35%); pointer-events: none; }
-.scene-photo-caption { position: absolute; z-index: 2; right: 18px; bottom: 15px; color: #f5d8a3; font-size: 8px; letter-spacing: .22em; text-shadow: 0 2px 8px #000; }
-.scene-visual--origin .scene-photo { object-position: center 57%; }
-.scene-visual--transformation .scene-photo { object-position: center 54%; }
-.scene-visual--golden .scene-photo { object-position: center 48%; }
-.scene-visual--builder { aspect-ratio: 1.42 / 1; }
-.scene-visual--builder .scene-photo { object-position: center; }
-.scene-visual--finale .scene-photo { object-position: center 48%; }
-@media (max-width: 900px) { .scene-visual { aspect-ratio: 1.5 / 1; min-height: 0; max-width: 100%; } }
-@media (max-width: 700px) { .scene-visual { order: 0; min-height: 0; width: 100%; max-width: none; aspect-ratio: 1.35 / 1; margin: 0 auto; border-radius: 14px; } .scene-photo-caption { font-size: 7px; } }

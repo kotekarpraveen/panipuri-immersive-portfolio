@@ -63,6 +63,7 @@ test('all five photographic scene assets load at usable resolution', async ({ pa
   const photos = page.locator('.scene-photo');
   await expect(photos).toHaveCount(5);
   for (const photo of await photos.all()) {
+    await photo.scrollIntoViewIfNeeded();
     await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 300), {
       timeout: 20_000,
     }).toBe(true);

@@ -52,3 +52,8 @@ The first photographic pass replaces the abstract CSS puri illustrations with re
 - Filled pani puri — Shahbaz Ansari, [Pexels](https://www.pexels.com/photo/panipuri-snack-on-ceramic-plate-close-up-photo-13041629/)
 
 These are still photographs, not video. The final human-eating footage, frame-sequence transitions, and fully continuous cinematic hand-offs remain separate milestones and must not be represented as complete.
+
+
+### QA execution note
+
+The initial full browser matrix was cancelled by a newer push before completion. The scene-image test now scrolls each lazy-loaded image into view before asserting its natural dimensions. A fresh run is required before this branch can be considered verified.

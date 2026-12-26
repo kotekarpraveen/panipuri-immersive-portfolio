@@ -7,20 +7,24 @@ type Props = {
   reducedMotion: boolean;
 };
 
-function FoodVisual({ sceneId, visualDescription, visualMark }: {
-  sceneId: string;
-  visualDescription: string;
-  visualMark: string;
-}) {
+function FoodVisual({ scene, index }: { scene: SceneDefinition; index: number }) {
   return (
-    <div className={`scene-visual scene-visual--${sceneId}`} aria-label={visualDescription} role="img">
-      <span className="visual-orbit visual-orbit--one" />
-      <span className="visual-orbit visual-orbit--two" />
-      <span className="food-shadow" />
-      <span className="food-shell"><i /><i /><i /><i /><i /></span>
-      <span className="food-highlight" />
-      <span className="visual-core">{visualMark}</span>
-    </div>
+    <figure className={`scene-visual scene-visual--${scene.id}`} role="img" aria-label={scene.visualDescription}>
+      <img
+        className="scene-photo"
+        src={scene.visualImage}
+        alt=""
+        loading={index === 0 ? 'eager' : 'lazy'}
+        decoding="async"
+        fetchPriority={index === 0 ? 'high' : 'auto'}
+        onError={(event) => event.currentTarget.classList.add('is-unavailable')}
+      />
+      <span className="scene-photo-shade" aria-hidden="true" />
+      <figcaption className="scene-photo-caption">
+        <span>0{index + 1}</span>
+        <span>{scene.imageCredit}</span>
+      </figcaption>
+    </figure>
   );
 }
 
@@ -39,11 +43,7 @@ export function SceneShell({ scene, index, reducedMotion }: Props) {
         </p>
         {isBuilder && <PuriBuilder />}
       </div>
-      <FoodVisual
-        sceneId={scene.id}
-        visualDescription={scene.visualDescription}
-        visualMark={scene.visualMark}
-      />
+      <FoodVisual scene={scene} index={index} />
     </article>
   );
 }

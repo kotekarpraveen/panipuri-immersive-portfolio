@@ -6,4 +6,7 @@ export type SceneDefinition = {
   description: string;
   visualDescription: string;
   visualMark: string;
+  visualImage: string;
+  imageCredit: string;
+  imageSource: string;
 };

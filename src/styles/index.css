@@ -137,3 +137,170 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   .scene-visual { border-radius: 14px; }
   .scene::before { opacity: calc(var(--scene-glow) * .45); }
 }
+
+
+/* Real-food visual system: photographic scenes replace the former CSS puri placeholders. */
+.scene-visual {
+  min-height: 0;
+  aspect-ratio: 1.18 / 1;
+  width: 100%;
+  max-width: 590px;
+  border-radius: 14px;
+  overflow: hidden;
+  position: relative;
+  display: block;
+  justify-self: center;
+  isolation: isolate;
+  background: radial-gradient(ellipse at 50% 50%, #56351f, #171411 75%);
+  box-shadow: 0 28px 90px #0009, 0 0 65px #c88b3c18;
+}
+.scene-photo {
+  position: absolute;
+  inset: 0;
+  width: 100%;
+  height: 100%;
+  display: block;
+  object-fit: cover;
+  object-position: center;
+  transform: scale(1.025);
+  filter: saturate(.9) contrast(1.04);
+  transition: transform 1.2s cubic-bezier(.2,.7,.2,1), filter .8s ease;
+}
+.scene:hover .scene-photo { transform: scale(1.085); filter: saturate(1.08) contrast(1.06); }
+.scene-photo.is-unavailable { opacity: 0; }
+.scene-photo-shade {
+  position: absolute;
+  inset: 0;
+  z-index: 1;
+  pointer-events: none;
+  background: linear-gradient(180deg, #100b0812 35%, #100b087d 100%), linear-gradient(110deg, #100b0838, transparent 55%);
+}
+.scene-photo-caption {
+  position: absolute;
+  z-index: 2;
+  inset: auto 18px 16px;
+  display: flex;
+  align-items: center;
+  justify-content: space-between;
+  gap: 12px;
+  color: #f7e7ce;
+  font-size: 9px;
+  letter-spacing: .14em;
+  text-transform: uppercase;
+  text-shadow: 0 2px 12px #000;
+}
+.scene-photo-caption span:first-child {
+  font-family: Georgia, serif;
+  font-size: 18px;
+  letter-spacing: .04em;
+}
+.scene-visual--origin .scene-photo { object-position: 50% 48%; }
+.scene-visual--transformation .scene-photo { object-position: 50% 55%; }
+.scene-visual--golden .scene-photo { object-position: 50% 55%; }
+.scene-visual--builder .scene-photo { object-position: 50% 50%; }
+.scene-visual--finale .scene-photo { object-position: 50% 52%; }
+.intro {
+  background-image: linear-gradient(90deg, #100c09e8 0%, #100c09ad 38%, #100c0930 72%, #100c0920 100%), linear-gradient(0deg, #171411 0%, transparent 22%), url('https://images.pexels.com/photos/13063312/pexels-photo-13063312.jpeg?auto=compress&cs=tinysrgb&w=1920');
+  background-size: cover;
+  background-position: 54% 52%;
+}
+@media (max-width: 700px) {
+  .intro {
+    background-image: linear-gradient(0deg, #100c09d9 0%, #100c098f 46%, #100c0938 100%), url('https://images.pexels.com/photos/13063312/pexels-photo-13063312.jpeg?auto=compress&cs=tinysrgb&w=1200');
+    background-position: 54% center;
+  }
+  .scene-visual {
+    width: min(82vw, 430px);
+    max-width: none;
+    aspect-ratio: 1.12 / 1;
+    min-height: 0;
+  }
+  .scene-photo-caption { inset: auto 12px 12px; font-size: 8px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .scene-photo, .scene:hover .scene-photo { transform: none; transition: none; }
+}
+
+
+/* Builder responds visually to every ingredient and pani selection. */
+.bite-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 124px;
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #d4a25b30;
+  background: linear-gradient(110deg, #c88b3c12, #ffffff03 62%);
+}
+.preview-puri {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #ffe3a2 0%, #e4ad55 32%, #a95f27 72%, #603318 100%);
+  box-shadow: inset -8px -10px 18px #4a281c88, inset 5px 4px 12px #fff0c055, 0 12px 22px #0008, 0 0 30px #c88b3c24;
+}
+.preview-puri-hole {
+  position: absolute;
+  left: 27%;
+  top: 15%;
+  width: 48%;
+  height: 25%;
+  border-radius: 50%;
+  background: #422414;
+  box-shadow: inset 0 4px 7px #1b0f08, 0 2px 0 #ffe0a0;
+}
+.preview-pani {
+  position: absolute;
+  left: 29%;
+  top: 28%;
+  width: 44%;
+  height: 23%;
+  border-radius: 50%;
+  background: #3f8a58;
+  opacity: .82;
+  transition: background .3s ease;
+}
+.bite-preview--spicy .preview-pani { background: #b94d25; }
+.bite-preview--sweet .preview-pani { background: #a56b36; }
+.preview-herb {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 5px;
+  border-radius: 100%;
+  background: #6d9b42;
+  transform: rotate(-25deg);
+}
+.preview-herb--one { top: 30%; left: 43%; }
+.preview-herb--two { top: 37%; left: 54%; transform: rotate(28deg); }
+.preview-filling {
+  position: absolute;
+  z-index: 3;
+  width: 8px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dfbd72;
+  box-shadow: 0 1px 2px #351d0d;
+  animation: filling-pop .25s ease both;
+}
+.preview-filling--potato { top: 47%; left: 35%; background: #e4bd72; }
+.preview-filling--onion { top: 43%; left: 56%; background: #bd6c74; }
+.preview-filling--chana { top: 55%; left: 49%; background: #50311f; }
+.preview-filling--coriander { top: 39%; left: 32%; background: #6b9b4a; }
+.preview-filling--sev { top: 53%; left: 64%; background: #f2d28b; }
+.preview-copy { display: grid; gap: 5px; }
+.preview-kicker { color: #c99a59; font-size: 8px; letter-spacing: .18em; font-weight: 800; }
+.preview-copy strong { color: #f5ebdd; font-size: 13px; font-weight: 600; }
+.preview-copy small { color: #b9aa97; font-size: 10px; }
+@keyframes filling-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 700px) {
+  .bite-preview { min-height: 108px; gap: 14px; padding: 12px; }
+  .preview-puri { flex-basis: 78px; width: 78px; height: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-filling { animation: none; }
+}

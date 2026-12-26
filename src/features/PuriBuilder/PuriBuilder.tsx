@@ -27,11 +27,27 @@ export function PuriBuilder() {
     setIsRevealed(false);
   }
 
+  const paniTone = pani === 'Extra spicy' ? 'spicy' : pani === 'Sweet & tangy' ? 'sweet' : 'classic';
+
   return (
     <div className="builder" aria-label="Build your panipuri">
       <div className="builder-heading">
         <span>MAKE IT YOURS</span>
         <span>{selected.length} / {ingredients.length} ADD-ONS</span>
+      </div>
+      <div className={`bite-preview bite-preview--${paniTone}`} aria-label={`Live preview: ${chosenLabels.length ? chosenLabels.join(', ') : 'empty puri'}, ${pani} pani`}>
+        <div className="preview-puri" aria-hidden="true">
+          <span className="preview-puri-hole" />
+          <span className="preview-pani" />
+          <span className="preview-herb preview-herb--one" />
+          <span className="preview-herb preview-herb--two" />
+          {selected.map((id) => <i className={`preview-filling preview-filling--${id}`} key={id} />)}
+        </div>
+        <div className="preview-copy">
+          <span className="preview-kicker">LIVE BITE PREVIEW</span>
+          <strong>{selected.length ? `${selected.length} fillings selected` : 'A simple crispy shell'}</strong>
+          <small>{pani} pani</small>
+        </div>
       </div>
       <div className="ingredient-list">
         {ingredients.map((item) => {

@@ -89,6 +89,20 @@ export default function App() {
           y: 0, scale: 1, rotate: 0, autoAlpha: 1, duration: 1.15, ease: 'power3.out',
           scrollTrigger: { trigger: scene, start: 'top 68%', toggleActions: 'play none none reverse' },
         });
+        const image = scene.querySelector<HTMLElement>('.scene-photo');
+        if (image) {
+          gsap.to(image, {
+            scale: 1.12,
+            yPercent: -3,
+            ease: 'none',
+            scrollTrigger: {
+              trigger: scene,
+              start: 'top bottom',
+              end: 'bottom top',
+              scrub: 0.7,
+            },
+          });
+        }
       });
 
       const progress = document.querySelector<HTMLElement>('.reading-progress');

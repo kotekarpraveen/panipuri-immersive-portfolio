@@ -220,3 +220,87 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   .scene-photo, .scene:hover .scene-photo { transform: none; transition: none; }
 }
+
+
+/* Builder responds visually to every ingredient and pani selection. */
+.bite-preview {
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  min-height: 124px;
+  margin: 16px 0 20px;
+  padding: 14px 16px;
+  border: 1px solid #d4a25b30;
+  background: linear-gradient(110deg, #c88b3c12, #ffffff03 62%);
+}
+.preview-puri {
+  position: relative;
+  flex: 0 0 92px;
+  width: 92px;
+  height: 92px;
+  overflow: hidden;
+  border-radius: 50%;
+  background: radial-gradient(circle at 34% 26%, #ffe3a2 0%, #e4ad55 32%, #a95f27 72%, #603318 100%);
+  box-shadow: inset -8px -10px 18px #4a281c88, inset 5px 4px 12px #fff0c055, 0 12px 22px #0008, 0 0 30px #c88b3c24;
+}
+.preview-puri-hole {
+  position: absolute;
+  left: 27%;
+  top: 15%;
+  width: 48%;
+  height: 25%;
+  border-radius: 50%;
+  background: #422414;
+  box-shadow: inset 0 4px 7px #1b0f08, 0 2px 0 #ffe0a0;
+}
+.preview-pani {
+  position: absolute;
+  left: 29%;
+  top: 28%;
+  width: 44%;
+  height: 23%;
+  border-radius: 50%;
+  background: #3f8a58;
+  opacity: .82;
+  transition: background .3s ease;
+}
+.bite-preview--spicy .preview-pani { background: #b94d25; }
+.bite-preview--sweet .preview-pani { background: #a56b36; }
+.preview-herb {
+  position: absolute;
+  z-index: 2;
+  width: 12px;
+  height: 5px;
+  border-radius: 100%;
+  background: #6d9b42;
+  transform: rotate(-25deg);
+}
+.preview-herb--one { top: 30%; left: 43%; }
+.preview-herb--two { top: 37%; left: 54%; transform: rotate(28deg); }
+.preview-filling {
+  position: absolute;
+  z-index: 3;
+  width: 8px;
+  height: 7px;
+  border-radius: 50%;
+  background: #dfbd72;
+  box-shadow: 0 1px 2px #351d0d;
+  animation: filling-pop .25s ease both;
+}
+.preview-filling--potato { top: 47%; left: 35%; background: #e4bd72; }
+.preview-filling--onion { top: 43%; left: 56%; background: #bd6c74; }
+.preview-filling--chana { top: 55%; left: 49%; background: #50311f; }
+.preview-filling--coriander { top: 39%; left: 32%; background: #6b9b4a; }
+.preview-filling--sev { top: 53%; left: 64%; background: #f2d28b; }
+.preview-copy { display: grid; gap: 5px; }
+.preview-kicker { color: #c99a59; font-size: 8px; letter-spacing: .18em; font-weight: 800; }
+.preview-copy strong { color: #f5ebdd; font-size: 13px; font-weight: 600; }
+.preview-copy small { color: #b9aa97; font-size: 10px; }
+@keyframes filling-pop { from { opacity: 0; transform: scale(.2); } to { opacity: 1; transform: scale(1); } }
+@media (max-width: 700px) {
+  .bite-preview { min-height: 108px; gap: 14px; padding: 12px; }
+  .preview-puri { flex-basis: 78px; width: 78px; height: 78px; }
+}
+@media (prefers-reduced-motion: reduce) {
+  .preview-filling { animation: none; }
+}

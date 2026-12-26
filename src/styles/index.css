@@ -118,3 +118,22 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
 }
+
+
+/* Chapter transitions: a soft amber pulse connects each stage of the story. */
+.scene { --scene-glow: 0; isolation: isolate; }
+.scene::before { content: ''; position: absolute; inset: 0; z-index: -1; pointer-events: none; opacity: calc(var(--scene-glow) * .7); background: radial-gradient(ellipse at 72% 50%, #d58b3822, transparent 55%); transition: opacity .5s ease; }
+.scene-visual { overflow: hidden; border-radius: 18px; transition: filter .8s ease, box-shadow .8s ease; }
+.scene-visual::after { content: ''; position: absolute; inset: 0; z-index: 5; pointer-events: none; border-radius: inherit; background: linear-gradient(135deg, #f8d28a12, transparent 42%, #09060424); opacity: .8; }
+.scene:hover .scene-visual { filter: saturate(1.12) contrast(1.03); box-shadow: 0 24px 75px #0008, 0 0 55px #c88b3c1c; }
+.scene--origin .scene-visual { background: radial-gradient(ellipse at 50% 55%, #8b5a2a55, transparent 68%), radial-gradient(circle at 50% 50%, #352317, #171411 72%); }
+.scene--transformation .scene-visual { background: radial-gradient(ellipse at 50% 58%, #bd762e44, transparent 62%), repeating-radial-gradient(ellipse at 50% 50%, #d58b3810 0 2px, transparent 3px 15px), #21170f; }
+.scene--golden .scene-visual { background: radial-gradient(ellipse at 50% 70%, #d99b4544, transparent 62%), #21170f; }
+.scene--builder .scene-visual { background: radial-gradient(circle at 50% 50%, #c88b3c2a, transparent 70%), #21170f; }
+.scene--finale .scene-visual { background: radial-gradient(ellipse at 50% 50%, #b76a2e38, transparent 65%), #21170f; }
+.sound-toggle { border: 1px solid #c88b3c55; background: #171411aa; color: #e7c58e; padding: 9px 12px; border-radius: 999px; font-size: 9px; letter-spacing: .12em; cursor: pointer; transition: background .2s, border-color .2s; }
+.sound-toggle:hover, .sound-toggle[aria-pressed="true"] { background: #c88b3c22; border-color: #d7a451; }
+@media (max-width: 700px) {
+  .scene-visual { border-radius: 14px; }
+  .scene::before { opacity: calc(var(--scene-glow) * .45); }
+}

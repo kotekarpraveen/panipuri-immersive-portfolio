@@ -23,6 +23,10 @@ button { color: inherit; }
 .wordmark span { color: var(--gold); }
 .topbar-meta, .eyebrow, .scene-number, .scene-status, .scroll-cue, .back-top { font-size: 10px; letter-spacing: .2em; }
 .topbar-meta { color: #a99d8d; display: flex; gap: 28px; }
+.topbar-actions { display: flex; align-items: center; gap: 24px; }
+.sound-toggle { display: inline-flex; align-items: center; gap: 8px; padding: 9px 12px; border: 1px solid #c88b3c55; border-radius: 999px; background: #17141199; color: #d8b47a; font-size: 9px; letter-spacing: .12em; cursor: pointer; transition: background .2s, border-color .2s; }
+.sound-toggle:hover, .sound-toggle[aria-pressed="true"] { background: #c88b3c22; border-color: #d9a24f; }
+.sound-toggle span { font-size: 15px; }
 .intro { min-height: 100svh; position: relative; overflow: hidden; display: flex; flex-direction: column; justify-content: center; align-items: flex-start; text-align: left; padding: 110px 11vw 90px; background-color: #171411; background-image: linear-gradient(90deg, #100c09f2 0%, #100c09d9 31%, #100c0966 58%, #100c0910 100%), linear-gradient(0deg, #171411 0%, transparent 22%), url('/panipuri-hero.webp'); background-size: cover; background-position: center; }
 .intro-grain { position: absolute; inset: 0; pointer-events: none; opacity: .18; background-image: radial-gradient(#f5ebdd 0.5px, transparent .5px); background-size: 5px 5px; mask-image: linear-gradient(transparent, black, transparent); }
 .eyebrow { color: var(--gold); font-weight: 700; }
@@ -35,7 +39,7 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 .scroll-cue { position: absolute; left: 11vw; bottom: 34px; color: #c8b9a6; display: flex; gap: 16px; align-items: center; }
 .scroll-cue span { color: var(--gold); font-size: 18px; }
 .story { position: relative; }
-.scene { min-height: 100svh; position: relative; overflow: hidden; display: grid; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; padding: 12vh 9vw; border-top: 1px solid #ffffff12; background: radial-gradient(ellipse at 70% 50%, #302318 0%, #171411 60%); }
+.scene { min-height: 100svh; position: relative; overflow: hidden; display: grid; scroll-margin-top: 20px; grid-template-columns: 1fr 1fr; align-items: center; gap: 4vw; padding: 12vh 9vw; border-top: 1px solid #ffffff12; background: radial-gradient(ellipse at 70% 50%, #302318 0%, #171411 60%); }
 .scene:nth-child(even) { background: radial-gradient(ellipse at 25% 50%, #35251a 0%, #171411 62%); }
 .scene-number { position: absolute; top: 34px; left: 5vw; color: #8f8170; }
 .scene-content { max-width: 560px; position: relative; z-index: 1; }
@@ -117,4 +121,15 @@ h1 em, h2 em { color: var(--gold); font-weight: 400; }
 @media (prefers-reduced-motion: reduce) {
   html { scroll-behavior: auto; }
   *, *::before, *::after { animation-duration: .01ms !important; transition-duration: .01ms !important; }
+}
+
+/* Cinematic atmosphere: layered light, depth and gentle particle drift */
+.scene::before { content: ''; position: absolute; inset: 0; pointer-events: none; opacity: .45; background: radial-gradient(ellipse at 78% 24%, #d58d3b16, transparent 38%), linear-gradient(115deg, transparent 30%, #ffffff04 52%, transparent 70%); }
+.scene-content { text-shadow: 0 2px 22px #100b08; }
+.scene-visual { filter: drop-shadow(0 24px 45px #0008); }
+.scene-visual::after { content: ''; position: absolute; inset: 9%; border-radius: 50%; border: 1px solid #f5d08c24; box-shadow: 0 0 80px #d18c3b12, inset 0 0 70px #d18c3b0d; pointer-events: none; }
+@media (max-width: 700px) {
+  .topbar-actions { gap: 8px; }
+  .topbar-meta { display: none; }
+  .sound-toggle { padding: 8px 10px; font-size: 8px; }
 }

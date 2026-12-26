@@ -8,6 +8,50 @@ gsap.registerPlugin(ScrollTrigger);
 
 export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
+  const [soundEnabled, setSoundEnabled] = useState(false);
+
+  function playChime() {
+    if (!soundEnabled) return;
+    const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return;
+    const audio = new AudioContextClass();
+    const now = audio.currentTime;
+    [523.25, 659.25].forEach((frequency, index) => {
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.setValueAtTime(frequency, now + index * 0.12);
+      gain.gain.setValueAtTime(0.0001, now + index * 0.12);
+      gain.gain.exponentialRampToValueAtTime(0.035, now + index * 0.12 + 0.025);
+      gain.gain.exponentialRampToValueAtTime(0.0001, now + index * 0.12 + 0.42);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start(now + index * 0.12);
+      oscillator.stop(now + index * 0.12 + 0.45);
+    });
+    window.setTimeout(() => { void audio.close(); }, 900);
+  }
+
+  function toggleSound() {
+    setSoundEnabled((enabled) => !enabled);
+    if (!soundEnabled) {
+      const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+      if (!AudioContextClass) return;
+      const audio = new AudioContextClass();
+      const oscillator = audio.createOscillator();
+      const gain = audio.createGain();
+      oscillator.type = 'sine';
+      oscillator.frequency.value = 659.25;
+      gain.gain.setValueAtTime(0.0001, audio.currentTime);
+      gain.gain.exponentialRampToValueAtTime(0.035, audio.currentTime + 0.03);
+      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.4);
+      oscillator.connect(gain);
+      gain.connect(audio.destination);
+      oscillator.start();
+      oscillator.stop(audio.currentTime + 0.42);
+      window.setTimeout(() => { void audio.close(); }, 700);
+    }
+  }
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -63,7 +107,12 @@ export default function App() {
       <div className="reading-progress" aria-hidden="true" />
       <header className="topbar">
         <a className="wordmark" href="#intro" aria-label="PANIPURI home">PANI<span>PURI.</span></a>
-        <div className="topbar-meta">AN IMMERSIVE FOOD STORY <span>© 2026</span></div>
+        <div className="topbar-actions">
+          <div className="topbar-meta">AN IMMERSIVE FOOD STORY <span>© 2026</span></div>
+          <button className="sound-toggle" type="button" aria-pressed={soundEnabled} onClick={toggleSound} title="Toggle gentle interface chime">
+            <span aria-hidden="true">{soundEnabled ? '♫' : '♪'}</span>{soundEnabled ? 'SOUND ON' : 'SOUND OFF'}
+          </button>
+        </div>
       </header>
 
       <section id="intro" className="intro" aria-labelledby="hero-title">
@@ -77,7 +126,7 @@ export default function App() {
 
       <section id="story" className="story" aria-label="The panipuri story">
         {sceneCopy.map((scene, index) => (
-          <SceneShell key={scene.id} scene={scene} index={index} reducedMotion={reducedMotion} />
+          <SceneShell key={scene.id} scene={scene} index={index} reducedMotion={reducedMotion} onSceneEnter={playChime} />
         ))}
       </section>
 

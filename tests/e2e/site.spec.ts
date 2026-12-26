@@ -52,8 +52,11 @@ test('layout has no horizontal overflow and captures fully revealed scenes', asy
 
   // Trigger ScrollTrigger reveals and lazy image loading before capturing evidence.
   for (const scene of await page.locator('.scene').all()) {
-    await scene.scrollIntoViewIfNeeded();
-    await expect(scene.locator('.scene-visual')).toBeVisible();
+    // Sections are taller than a mobile viewport, so scrollIntoViewIfNeeded may
+    // leave a partially visible section untouched. Align its top explicitly.
+    await scene.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }));
+    await expect.poll(() => scene.locator('.scene-visual').evaluate((node) => Number(getComputedStyle(node).opacity) > 0.98)).toBe(true);
+    await expect.poll(() => scene.locator('.scene-content').evaluate((node) => Number(getComputedStyle(node).opacity) > 0.98)).toBe(true);
     const photo = scene.locator('.scene-photo');
     await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 300), {
       timeout: 20_000,

@@ -46,9 +46,22 @@ test('sound control is keyboard and pointer operable', async ({ page }) => {
   await expect(page.getByRole('button', { name: /sound off/i })).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('layout has no horizontal overflow at the current viewport', async ({ page }, testInfo) => {
+test('layout has no horizontal overflow and captures fully revealed scenes', async ({ page }, testInfo) => {
   await page.evaluate(() => document.fonts.ready);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
+
+  // Trigger ScrollTrigger reveals and lazy image loading before capturing evidence.
+  for (const scene of await page.locator('.scene').all()) {
+    await scene.scrollIntoViewIfNeeded();
+    await expect(scene.locator('.scene-visual')).toBeVisible();
+    const photo = scene.locator('.scene-photo');
+    await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 300), {
+      timeout: 20_000,
+    }).toBe(true);
+  }
+
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(500);
   await page.screenshot({ path: `test-results/visual-${testInfo.project.name}.png`, fullPage: true, animations: 'disabled' });
 });
 

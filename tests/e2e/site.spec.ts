@@ -29,6 +29,7 @@ test('ingredient choices and pani selection update the built bite', async ({ pag
   const spicy = builder.getByRole('button', { name: 'Extra spicy' });
   await spicy.click();
   await expect(spicy).toHaveAttribute('aria-pressed', 'true');
+  await expect(builder.locator('.bite-preview')).toHaveAttribute('aria-label', /Fresh coriander.*Extra spicy pani/i);
 
   await builder.getByRole('button', { name: /build my bite/i }).click();
   await expect(builder.locator('.builder-result')).toContainText('Your perfect bite is ready.');

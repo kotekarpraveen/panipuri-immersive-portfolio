@@ -46,28 +46,39 @@ test('sound control is keyboard and pointer operable', async ({ page }) => {
   await expect(page.getByRole('button', { name: /sound off/i })).toHaveAttribute('aria-pressed', 'false');
 });
 
-test('layout has no horizontal overflow and captures fully revealed scenes', async ({ page }, testInfo) => {
+test('layout has no horizontal overflow and captures every scene while revealed', async ({ page }, testInfo) => {
   await page.evaluate(() => document.fonts.ready);
   await expect.poll(() => page.evaluate(() => document.documentElement.scrollWidth <= window.innerWidth + 1)).toBe(true);
 
-  // Trigger ScrollTrigger reveals and lazy image loading before capturing evidence.
-  for (const scene of await page.locator('.scene').all()) {
-    // Sections are taller than a mobile viewport, so scrollIntoViewIfNeeded may
-    // leave a partially visible section untouched. Align its top explicitly.
-    await scene.evaluate((node) => window.scrollTo({ top: node.getBoundingClientRect().top + window.scrollY, behavior: 'instant' }));
+  // Capture the hero in its normal first-visit state.
+  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
+  await page.waitForTimeout(350);
+  await page.screenshot({
+    path: `test-results/visual-${testInfo.project.name}-hero.png`,
+    fullPage: false,
+    animations: 'disabled',
+  });
+
+  // Capture each chapter separately while ScrollTrigger has revealed it.
+  for (const [index, scene] of (await page.locator('.scene').all()).entries()) {
+    await scene.evaluate((node) => window.scrollTo({
+      top: node.getBoundingClientRect().top + window.scrollY,
+      behavior: 'instant',
+    }));
     await expect.poll(() => scene.locator('.scene-visual').evaluate((node) => Number(getComputedStyle(node).opacity) > 0.98)).toBe(true);
     await expect.poll(() => scene.locator('.scene-content').evaluate((node) => Number(getComputedStyle(node).opacity) > 0.98)).toBe(true);
     const photo = scene.locator('.scene-photo');
     await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 300), {
       timeout: 20_000,
     }).toBe(true);
+    await page.waitForTimeout(250);
+    await page.screenshot({
+      path: `test-results/visual-${testInfo.project.name}-scene-${index + 1}.png`,
+      fullPage: false,
+      animations: 'disabled',
+    });
   }
-
-  await page.evaluate(() => window.scrollTo({ top: 0, behavior: 'instant' }));
-  await page.waitForTimeout(500);
-  await page.screenshot({ path: `test-results/visual-${testInfo.project.name}.png`, fullPage: true, animations: 'disabled' });
 });
-
 test('all scene visuals expose accessible descriptions', async ({ page }) => {
   for (const scene of await page.locator('.scene-visual').all()) {
     await expect(scene).toHaveAttribute('role', 'img');

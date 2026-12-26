@@ -1,4 +1,4 @@
-import { useEffect, useLayoutEffect, useState } from 'react';
+import { useEffect, useLayoutEffect, useRef, useState } from 'react';
 import gsap from 'gsap';
 import { ScrollTrigger } from 'gsap/ScrollTrigger';
 import { SceneShell } from './components/SceneShell';
@@ -9,27 +9,52 @@ gsap.registerPlugin(ScrollTrigger);
 export default function App() {
   const [reducedMotion, setReducedMotion] = useState(false);
   const [soundEnabled, setSoundEnabled] = useState(false);
+  const audioRef = useRef<AudioContext | null>(null);
+  const ambienceRef = useRef<AudioBufferSourceNode | null>(null);
+
+  function getAudioContext() {
+    const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
+    if (!AudioContextClass) return null;
+    if (!audioRef.current) audioRef.current = new AudioContextClass();
+    if (audioRef.current.state === 'suspended') void audioRef.current.resume();
+    return audioRef.current;
+  }
+
+  function playCrunch() {
+    const audio = getAudioContext();
+    if (!audio) return;
+    const duration = 0.18;
+    const buffer = audio.createBuffer(1, Math.floor(audio.sampleRate * duration), audio.sampleRate);
+    const channel = buffer.getChannelData(0);
+    for (let i = 0; i < channel.length; i += 1) channel[i] = (Math.random() * 2 - 1) * Math.pow(1 - i / channel.length, 2.2);
+    const source = audio.createBufferSource();
+    const filter = audio.createBiquadFilter();
+    const gain = audio.createGain();
+    source.buffer = buffer; filter.type = 'highpass'; filter.frequency.value = 900; gain.gain.value = 0.045;
+    source.connect(filter); filter.connect(gain); gain.connect(audio.destination); source.start();
+  }
 
   function toggleSound() {
-    setSoundEnabled((enabled) => !enabled);
-    if (!soundEnabled) {
-      const AudioContextClass = window.AudioContext || (window as Window & { webkitAudioContext?: typeof AudioContext }).webkitAudioContext;
-      if (!AudioContextClass) return;
-      const audio = new AudioContextClass();
-      const oscillator = audio.createOscillator();
-      const gain = audio.createGain();
-      oscillator.type = 'sine';
-      oscillator.frequency.value = 659.25;
-      gain.gain.setValueAtTime(0.0001, audio.currentTime);
-      gain.gain.exponentialRampToValueAtTime(0.035, audio.currentTime + 0.03);
-      gain.gain.exponentialRampToValueAtTime(0.0001, audio.currentTime + 0.4);
-      oscillator.connect(gain);
-      gain.connect(audio.destination);
-      oscillator.start();
-      oscillator.stop(audio.currentTime + 0.42);
-      window.setTimeout(() => { void audio.close(); }, 700);
-    }
+    const next = !soundEnabled;
+    setSoundEnabled(next);
+    if (!next) { ambienceRef.current?.stop(); ambienceRef.current = null; return; }
+    const audio = getAudioContext();
+    if (!audio) return;
+    const buffer = audio.createBuffer(1, audio.sampleRate * 2, audio.sampleRate);
+    const channel = buffer.getChannelData(0);
+    for (let i = 0; i < channel.length; i += 1) channel[i] = (Math.random() * 2 - 1) * 0.22;
+    const source = audio.createBufferSource(); const filter = audio.createBiquadFilter(); const gain = audio.createGain();
+    source.buffer = buffer; source.loop = true; filter.type = 'lowpass'; filter.frequency.value = 520; gain.gain.value = 0.012;
+    source.connect(filter); filter.connect(gain); gain.connect(audio.destination); source.start(); ambienceRef.current = source;
   }
+
+  useEffect(() => {
+    const onClick = (event: MouseEvent) => {
+      if (soundEnabled && (event.target as HTMLElement).closest('.build-button')) playCrunch();
+    };
+    document.addEventListener('click', onClick);
+    return () => document.removeEventListener('click', onClick);
+  }, [soundEnabled]);
 
   useEffect(() => {
     const query = window.matchMedia('(prefers-reduced-motion: reduce)');
@@ -87,7 +112,7 @@ export default function App() {
         <a className="wordmark" href="#intro" aria-label="PANIPURI home">PANI<span>PURI.</span></a>
         <div className="topbar-actions">
           <div className="topbar-meta">AN IMMERSIVE FOOD STORY <span>© 2026</span></div>
-          <button className="sound-toggle" type="button" aria-pressed={soundEnabled} onClick={toggleSound} title="Toggle gentle interface chime">
+          <button className="sound-toggle" type="button" aria-pressed={soundEnabled} onClick={toggleSound} title="Toggle gentle frying ambience and bite sound">
             <span aria-hidden="true">{soundEnabled ? '♫' : '♪'}</span>{soundEnabled ? 'SOUND ON' : 'SOUND OFF'}
           </button>
         </div>

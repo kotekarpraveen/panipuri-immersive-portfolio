@@ -66,11 +66,12 @@ export default function App() {
         <div className="topbar-meta">AN IMMERSIVE FOOD STORY <span>© 2026</span></div>
       </header>
 
-      <section id="intro" className="intro">
+      <section id="intro" className="intro" aria-labelledby="hero-title">
         <div className="intro-grain" aria-hidden="true" />
         <p className="eyebrow">A LITTLE CRUNCH. A LOT OF HAPPINESS.</p>
-        <h1>PANI<br /><em>PURI.</em></h1>
+        <h1 id="hero-title">PANI<br /><em>PURI.</em></h1>
         <p className="intro-copy">THE ART OF ONE BITE</p>
+        <a className="hero-cta" href="#origin">EXPLORE THE STORY <span>↗</span></a>
         <a className="scroll-cue" href="#story">SCROLL TO EXPERIENCE <span>↓</span></a>
       </section>
 

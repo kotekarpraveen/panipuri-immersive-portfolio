@@ -58,8 +58,18 @@ test('all scene visuals expose accessible descriptions', async ({ page }) => {
   }
 });
 
-test('hero background image is served successfully', async ({ request }) => {
-  const response = await request.get('/panipuri-hero.webp');
-  expect(response.ok()).toBeTruthy();
-  expect(response.headers()['content-type']).toContain('image/');
+test('all five photographic scene assets load at usable resolution', async ({ page }) => {
+  await page.locator('.scene-photo').first().scrollIntoViewIfNeeded();
+  const photos = page.locator('.scene-photo');
+  await expect(photos).toHaveCount(5);
+  for (const photo of await photos.all()) {
+    await expect.poll(() => photo.evaluate((node: HTMLImageElement) => node.complete && node.naturalWidth > 300), {
+      timeout: 20_000,
+    }).toBe(true);
+  }
+});
+
+test('hero uses the sharp photographic food image', async ({ page }) => {
+  const background = await page.locator('.intro').evaluate((node) => getComputedStyle(node).backgroundImage);
+  expect(background).toContain('images.pexels.com/photos/13063312');
 });
